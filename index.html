@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080d14">
+  <title>CAWSIUS CAR GAME</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="intro" aria-label="CAWSIUS CAR GAME introduction">
+    <div class="intro-content">
+      <div class="intro-rule"></div>
+      <h1>CAWSIUS</h1>
+      <p>CAR GAME</p>
+      <span>DRIVE YOUR WORLD</span>
+    </div>
+    <button id="skipIntro" type="button">SKIP</button>
+  </div>
+
+  <main id="game" aria-label="Driving simulator">
+    <canvas id="gameCanvas"></canvas>
+
+    <header class="top-hud">
+      <div class="brand">
+        <strong>CAWSIUS</strong>
+        <small>DRIVING SIMULATOR</small>
+      </div>
+      <div class="map-container">
+        <canvas id="miniMap" width="180" height="120"></canvas>
+        <span>WORLD MAP</span>
+      </div>
+      <button id="cameraBtn" class="hud-button" type="button">CAMERA: EXTERIOR</button>
+    </header>
+
+    <section class="speed-panel" aria-label="Vehicle speed">
+      <span class="eyebrow">SPEED</span>
+      <div class="speed-row"><strong id="speed">000</strong><small>KM/H</small></div>
+      <span id="gear">GEAR N</span>
+    </section>
+
+    <div class="vehicle-status">
+      <span id="engineStatus">ENGINE READY</span>
+      <span id="lightStatus">LIGHTS OFF</span>
+    </div>
+    <button id="lightBtn" class="hud-button light-button" type="button">HEADLIGHTS: OFF</button>
+
+    <div class="controls">
+      <div class="steering" aria-label="Steering controls">
+        <button id="leftBtn" class="round-control" type="button" aria-label="Steer left">◀</button>
+        <button id="rightBtn" class="round-control" type="button" aria-label="Steer right">▶</button>
+      </div>
+      <div class="pedals">
+        <button id="brakeBtn" class="pedal brake" type="button">BRAKE</button>
+        <button id="gasBtn" class="pedal accelerator" type="button">ACCELERATE</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>CAWSIUS MOTORSPORT</span>
+      <span>PROTOTYPE 1.0</span>
+    </footer>
+    <div id="message" class="message" role="status">Hold ACCELERATE to drive</div>
+  </main>
+
+  <noscript>This game needs JavaScript enabled.</noscript>
+  <script type="module" src="./start.js"></script>
+</body>
+</html>
