@@ -2,17 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080d14">
+  <meta name="description" content="CAWSIUS — a lightweight 3D driving game.">
   <title>CAWSIUS CAR GAME</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-      }
-    }
-  </script>
 </head>
 <body>
   <div id="intro" aria-label="CAWSIUS CAR GAME introduction">
@@ -21,53 +15,44 @@
       <h1>CAWSIUS</h1>
       <p>CAR GAME</p>
       <span>DRIVE YOUR WORLD</span>
+      <button id="playBtn" class="primary-button" type="button">PLAY</button>
     </div>
-    <button id="skipIntro" type="button">SKIP</button>
+    <button id="skipIntro" type="button">SKIP INTRO</button>
+    <p id="startupError" class="startup-error" role="alert" hidden></p>
   </div>
 
-  <main id="game" aria-label="Driving simulator">
-    <canvas id="gameCanvas"></canvas>
+  <main id="game" aria-label="Driving simulator" hidden>
+    <canvas id="gameCanvas" aria-label="3D driving game"></canvas>
+    <div id="loading" class="loading" role="status">Preparing your drive…</div>
 
     <header class="top-hud">
-      <div class="brand">
-        <strong>CAWSIUS</strong>
-        <small>DRIVING SIMULATOR</small>
+      <div class="brand"><strong>CAWSIUS</strong><small>DRIVING SIMULATOR</small></div>
+      <div class="map-container"><canvas id="miniMap" width="180" height="120" aria-label="Minimap"></canvas><span>WORLD MAP</span></div>
+      <div class="top-actions">
+        <button id="cameraBtn" class="hud-button" type="button">CAMERA: EXTERIOR</button>
+        <button id="pauseBtn" class="hud-button" type="button" aria-pressed="false">PAUSE</button>
       </div>
-      <div class="map-container">
-        <canvas id="miniMap" width="180" height="120"></canvas>
-        <span>WORLD MAP</span>
-      </div>
-      <button id="cameraBtn" class="hud-button" type="button">CAMERA: EXTERIOR</button>
     </header>
 
-    <section class="speed-panel" aria-label="Vehicle speed">
+    <section class="speed-panel" aria-label="Vehicle dashboard">
       <span class="eyebrow">SPEED</span>
       <div class="speed-row"><strong id="speed">000</strong><small>KM/H</small></div>
-      <span id="gear">GEAR N</span>
+      <div class="dashboard-line"><span id="gear">N</span><span id="rpm">IDLE RPM</span></div>
+      <div class="gauge-track"><span id="rpmBar"></span></div>
+      <div class="dashboard-line minor"><span>FUEL</span><span id="fuel">100%</span></div>
     </section>
 
-    <div class="vehicle-status">
-      <span id="engineStatus">ENGINE READY</span>
-      <span id="lightStatus">LIGHTS OFF</span>
-    </div>
-    <button id="lightBtn" class="hud-button light-button" type="button">HEADLIGHTS: OFF</button>
+    <div class="vehicle-status"><span id="engineStatus">ENGINE READY</span><span id="lightStatus">LIGHTS OFF</span></div>
+    <button id="lightBtn" class="hud-button light-button" type="button" aria-pressed="false">HEADLIGHTS: OFF</button>
 
-    <div class="controls">
-      <div class="steering" aria-label="Steering controls">
-        <button id="leftBtn" class="round-control" type="button" aria-label="Steer left">◀</button>
-        <button id="rightBtn" class="round-control" type="button" aria-label="Steer right">▶</button>
-      </div>
-      <div class="pedals">
-        <button id="brakeBtn" class="pedal brake" type="button">BRAKE</button>
-        <button id="gasBtn" class="pedal accelerator" type="button">ACCELERATE</button>
-      </div>
+    <div class="controls" aria-label="Driving controls">
+      <div class="steering"><button id="leftBtn" class="round-control" type="button" aria-label="Steer left">◀</button><button id="rightBtn" class="round-control" type="button" aria-label="Steer right">▶</button></div>
+      <div class="pedals"><button id="brakeBtn" class="pedal brake" type="button">BRAKE</button><button id="gasBtn" class="pedal accelerator" type="button">ACCELERATE</button></div>
     </div>
 
-    <footer class="footer">
-      <span>CAWSIUS MOTORSPORT</span>
-      <span>PROTOTYPE 1.0</span>
-    </footer>
+    <footer class="footer"><span>CAWSIUS MOTORSPORT</span><span>WASD / ARROWS · SPACE BRAKE</span></footer>
     <div id="message" class="message" role="status">Hold ACCELERATE to drive</div>
+    <div id="pauseOverlay" class="pause-overlay" hidden><div><h2>PAUSED</h2><p>Take a breather. Your drive is waiting.</p><button id="resumeBtn" class="primary-button" type="button">RESUME DRIVE</button></div></div>
   </main>
 
   <noscript>This game needs JavaScript enabled.</noscript>
